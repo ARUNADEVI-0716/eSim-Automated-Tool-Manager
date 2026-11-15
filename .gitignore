@@ -1,0 +1,56 @@
+# Python bytecode, test caches, and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-*/
+.venv/
+.venv-*/
+venv/
+env/
+
+# Generated builds and packaged application binaries
+/build/
+/dist/
+/.packaged-*/
+/esim-check-*/
+*.spec.bak
+*.exe
+*.dll
+*.pyd
+
+# Local settings, logs, temporary files, backups
+*.log
+logs/
+user_config.json
+settings.local.json
+local_settings.json
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Credentials and private keys; keep example templates if added later
+.env
+.env.*
+!.env.example
+.netrc
+.npmrc
+.pypirc
+.secrets/
+secrets.*
+credentials.*
+*.secret
+*.token
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
