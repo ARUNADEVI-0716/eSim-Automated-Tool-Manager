@@ -1,6 +1,6 @@
 # eSim Automated Tool Manager
 
-A standalone PySide6 desktop utility for checking and managing eSim's external EDA dependencies, prepared for **eSim Semester Long Internship – Autumn 2026, Task 5**. The initial registry includes KiCad and Ngspice. It does not modify eSim source code and does not claim tool compatibility without verified requirements.
+A standalone PySide6 desktop utility for checking and managing eSim's external EDA dependencies, prepared for **FOSSEE Winter Internship 2026 – eSim Screening Task 5 (Automated Tool Manager, CSE)**. The initial registry includes KiCad and Ngspice. It does not modify eSim source code and does not claim tool compatibility without verified requirements.
 
 ## Problem and objective
 
@@ -110,5 +110,5 @@ Unit tests mock package-manager operations. GUI coverage uses Qt's offscreen pla
 
 ## Screening task
 
-This is a prototype prepared for the FOSSEE eSim Semester Long Internship – Autumn 2026, Task 5. It does not claim official FOSSEE endorsement. See the requirement-by-requirement [screening mapping](docs/screening_requirements.md) for implementation and verification status. Windows Ngspice automatic installation is unsupported; eSim compatibility is unknown unless verified requirements are provided.
+This is a prototype prepared for FOSSEE Winter Internship 2026, eSim Screening Task 5 – Automated Tool Manager (CSE). It does not claim official FOSSEE endorsement. See the requirement-by-requirement [screening mapping](docs/screening_requirements.md) for implementation and verification status. Windows Ngspice automatic installation is unsupported; eSim compatibility is unknown unless verified requirements are provided.
 

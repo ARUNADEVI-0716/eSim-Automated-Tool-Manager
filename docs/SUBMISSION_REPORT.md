@@ -1,6 +1,6 @@
 # eSim Automated Tool Manager
 
-## eSim Semester Long Internship – Autumn 2026, Task 5
+## FOSSEE Winter Internship 2026 – eSim Screening Task 5
 
 ### Problem statement
 
