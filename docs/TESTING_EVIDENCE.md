@@ -1,22 +1,34 @@
 # Testing evidence index
 
-This index separates owner-reported test results from files physically included in the repository. The owner confirmed real Windows 11 tests and their outcomes, but **no screenshot files were supplied**. Accordingly, the checklist below is not evidence that images exist; do not fabricate or create placeholder screenshots.
+The five PNG screenshots and one MP4 listed below are present in `docs/evidence/`. Each PNG was opened and visually inspected. The demonstration video file exists, but its playback/content was not reviewed in this environment. Owner-reported manual test results are identified separately from automated test results.
 
-## Recommended screenshot checklist
+## Screenshot inventory
 
-Capture screenshots directly from the application, include the complete relevant screen, and avoid exposing unrelated personal information. Copy verified captures into `docs/evidence/` using these filenames:
-
-| Filename | What the screenshot should demonstrate | Current file status |
+| Exact filename | Visible content | Evidence scope |
 |---|---|---|
-| `01-before-installation.png` | Manage Tools before installation, showing KiCad and Ngspice as Missing | Not supplied |
-| `02-install-confirmation.png` | KiCad install confirmation showing the allowlisted package operation before confirming | Not supplied |
-| `03-kicad-installed-verified.png` | Rebuilt application showing KiCad 10.0.8, Installed status, and its executable path | Not supplied |
-| `04-dependency-checker.png` | Dependency Checker results after the rebuilt-app scan | Not supplied |
-| `05-activity-logs.png` | Activity Logs reflecting the actual scan/operation history, including the initial verification failure and later successful detection if the log remains available | Not supplied |
+| [`01-before-installation.png`](evidence/01-before-installation.png) | Manage Tools shows KiCad and Ngspice as Missing, with no executable paths found. | Visual evidence of the missing-tool scan. |
+| [`02-post-install-dashboard.png`](evidence/02-post-install-dashboard.png) | Dashboard shows KiCad Installed and verified at 10.0.8 and Ngspice Missing. | Shows the post-install dashboard state. The image does not show the confirmation dialog; that dialog was separately reported by the owner as manually observed. |
+| [`03-kicad-installed-verified.png`](evidence/03-kicad-installed-verified.png) | Manage Tools shows KiCad Installed and verified at 10.0.8, with a per-user executable path; Ngspice is Missing. | Visual evidence of the detected KiCad version/path and missing Ngspice. |
+| [`04-dependency-checker.png`](evidence/04-dependency-checker.png) | Dependency Checker shows KiCad Installed and verified at 10.0.8 and Ngspice Missing, with recommendations. The executable path is clipped in the table. | Visual evidence of the dependency scan. The visible Windows account name is acceptable for this private internship submission. |
+| [`05-activity-logs.png`](evidence/05-activity-logs.png) | Activity Logs show successful KiCad verification and scans, along with earlier scans where both tools were Missing. | Supports later successful detection and earlier missing states. The visible portion does not show an installation event or initial post-install failure entry. |
 
-## Evidence statements
+The installation confirmation is owner-reported, not demonstrated by a screenshot. The renamed Dashboard screenshot is evidence of the post-install state only.
 
-- The five filenames above are recommendations only; they do not currently exist in this repository.
-- The manually observed outcomes are recorded in [testing.md](testing.md) and [FINAL_VALIDATION_REPORT.md](FINAL_VALIDATION_REPORT.md) as owner-reported results.
-- The first automatic KiCad installation completed and was independently confirmed with `winget list`. The initial post-install verification failed. The executable-detection fix was then rebuilt and the owner reports KiCad 10.0.8 verification passed in that rebuilt application. A second fresh installation was not performed.
-- Automated test results are separate from manual screenshots and are reported as 58 passing tests in the validation report.
+## Video
+
+- [`esim-tool-manager-demo.mp4`](evidence/esim-tool-manager-demo.mp4) — file exists in `docs/evidence/` (49,335,838 bytes). Playback was not reviewed, so this index does not claim what the video demonstrates.
+
+## Manual Windows 11 results reported by the project owner
+
+- Missing KiCad and missing Ngspice detection passed.
+- winget v1.29.380 found the exact package `KiCad.KiCad`; the application's installation confirmation dialog was observed and accepted.
+- The first application-driven KiCad installation completed and was independently confirmed with `winget list --id KiCad.KiCad --exact` as KiCad 10.0.8.
+- The initial post-install scan failed because the detector did not find the per-user KiCad path or recognize `kicad.exe`. That defect was fixed and the application rebuilt.
+- The owner reports that the rebuilt application detected KiCad 10.0.8 and its executable path, and that Dependency Checker and Activity Logs were manually verified.
+- **No second fresh installation was performed with the rebuilt application.**
+
+These manual results are owner-reported and distinct from automated tests. Windows Ngspice automatic installation is unsupported, and real Linux package installation remains unverified.
+
+## Automated results
+
+Python compilation passed and 58 automated tests passed. The suite includes mocked package-manager workflows and temporary KiCad install-layout fixtures; it did not perform the real KiCad installation reported above. See [FINAL_VALIDATION_REPORT.md](FINAL_VALIDATION_REPORT.md) and [testing.md](testing.md).

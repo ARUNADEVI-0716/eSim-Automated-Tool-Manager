@@ -24,11 +24,11 @@ The following real-world results were reported by the project owner, not reprodu
 - Missing-KiCad and missing-Ngspice detection passed before installation.
 - **No second fresh KiCad installation was performed using the rebuilt application.**
 
-The owner reported this executable location: `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\kicad.exe`. Documentation uses the environment variable instead of embedding a user account name.
+The owner reported this executable location: `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\kicad.exe`.
 
-## Manual checklist for submission evidence
+## Manual evidence files
 
-The owner-reported tests above may be documented, but screenshots have not been supplied. Use the checklist in [TESTING_EVIDENCE.md](TESTING_EVIDENCE.md) to capture screenshots from the actual application. Do not mark a screenshot as supplied until its file exists and has been reviewed.
+Five screenshots and a demonstration video are present in `docs/evidence/`; their exact filenames and observed contents are recorded in [TESTING_EVIDENCE.md](TESTING_EVIDENCE.md). `02-post-install-dashboard.png` shows the post-install Dashboard, not the confirmation dialog; the confirmation result is separately owner-reported and was not captured in the screenshot set. `03-kicad-installed-verified.png` shows KiCad Installed and verified at 10.0.8, with Ngspice Missing. The Dependency Checker image shows the same KiCad status/version; its visible Windows account name is acceptable for this private internship submission. The MP4 exists but was not reviewed for playback/content in this environment.
 
 ## Further checks that remain useful
 

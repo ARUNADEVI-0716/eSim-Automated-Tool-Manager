@@ -8,7 +8,7 @@
 
 **Current owner-reported status:** 58 automated tests passed; Windows 11 testing confirmed the initial KiCad installation and winget inventory, recorded the first post-install verification failure, and then reported KiCad 10.0.8 path/version detection passing in the rebuilt app. No second fresh install was performed by the rebuilt app. This report combines the earlier technical audit history and the latest owner-supplied integration results; the later dated sections supersede earlier verification gaps.
 
-**Screenshot status:** no screenshots were supplied. The evidence index lists recommended captures but does not represent them as present.
+**Evidence status:** five PNG screenshots and `esim-tool-manager-demo.mp4` are present in `docs/evidence/` and indexed in [TESTING_EVIDENCE.md](TESTING_EVIDENCE.md). All five PNGs were visually reviewed. `02-post-install-dashboard.png` shows the post-install Dashboard; the installation confirmation is owner-reported and was not captured in the screenshots. The visible Windows account name in the Dependency Checker image is acceptable for this private internship submission. The MP4 exists, but playback was not reviewed here.
 
 ## Earlier integration audit result (before the owner-reported real-world install)
 
@@ -180,14 +180,14 @@ The project owner supplied these real-world results for this submission. The ori
 - Missing KiCad and missing Ngspice detection passed.
 - Exact package discovery for `KiCad.KiCad` and the installation confirmation dialog passed.
 - One automatic KiCad installation completed through the application; `winget list --id KiCad.KiCad --exact` independently confirmed KiCad 10.0.8.
-- The initial post-install scan failed because the scanner did not find the per-user `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\kicad.exe` path. The path is recorded with `%LOCALAPPDATA%` to avoid exposing an account name.
+- The initial post-install scan failed because the scanner did not find the per-user `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\kicad.exe` path. The path is written using the standard Windows environment variable.
 - The executable discovery defect was fixed. The owner subsequently reports KiCad 10.0.8 version/path verification passed in the rebuilt application, along with Dependency Checker and Activity Logs.
 - The rebuilt application **was not used for a second fresh KiCad installation**.
-- Owner-reported automated tests: **58 passed**. No screenshot artifacts were provided; see [TESTING_EVIDENCE.md](TESTING_EVIDENCE.md).
+- Owner-reported automated tests: **58 passed**. Five screenshots and one video are present; see [TESTING_EVIDENCE.md](TESTING_EVIDENCE.md) for visually verified content and evidence scope. No screenshot is cited as visual proof of the installation confirmation dialog.
 
 This owner-provided test evidence supersedes the earlier statement that a final user-side detection check was still pending. It does not change the fact that the development app-container could not independently access the owner-side installation path.
 
 ## Current submission disposition
 
-The project is prepared for private-repository submission: documentation, screening mapping, evidence checklist, email draft, and report are included; generated build/test files and secrets are excluded by `.gitignore`. During this documentation-preparation pass, Python 3.14.10 `pip check` reported no broken requirements, Python compilation passed, and all 58 tests passed. A scan of source and documentation found no account-name paths or common credential/key patterns. This workspace has no `.git` directory and no GitHub remote, so repository privacy, uploaded content, and collaborator invitation have not been verified. Do not describe it as published. Windows Ngspice automatic installation is unsupported, Linux live integration remains unverified, and eSim compatibility is not asserted without verified version requirements.
+The project is prepared for private-repository submission: documentation, screening mapping, evidence index, email draft, and report are included; generated build/test files and binaries under `dist/` are excluded by `.gitignore`. The executable is built locally and is not included in the source repository. During documentation preparation, Python 3.14.10 `pip check` reported no broken requirements, Python compilation passed, and all 58 tests passed. This workspace has no `.git` directory and no GitHub remote, so repository privacy, uploaded content, and collaborator invitation have not been verified. Do not describe it as published. Windows Ngspice automatic installation is unsupported, Linux live integration remains unverified, and eSim compatibility is not asserted without verified version requirements.
 
